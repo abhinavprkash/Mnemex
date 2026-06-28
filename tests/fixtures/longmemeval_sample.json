@@ -1,0 +1,76 @@
+[
+  {
+    "id": "sample_001",
+    "category": "single_session_user",
+    "sessions": [
+      [
+        {"role": "user", "content": "Hi, my name is Alice and I work at Acme Corp as a software engineer."},
+        {"role": "assistant", "content": "Nice to meet you, Alice! How can I help you today?"},
+        {"role": "user", "content": "I am working on a project using Python and FastAPI."},
+        {"role": "assistant", "content": "Great choice! FastAPI is excellent for building APIs."}
+      ]
+    ],
+    "question": "What company does Alice work at?",
+    "gold_answer": "Acme Corp"
+  },
+  {
+    "id": "sample_002",
+    "category": "multi_session",
+    "sessions": [
+      [
+        {"role": "user", "content": "I just adopted a dog named Max. He is a golden retriever."},
+        {"role": "assistant", "content": "Congratulations on adopting Max!"}
+      ],
+      [
+        {"role": "user", "content": "Max had his first vet checkup today and everything looks healthy."},
+        {"role": "assistant", "content": "That is great news for Max!"}
+      ]
+    ],
+    "question": "What breed is Max?",
+    "gold_answer": "golden retriever"
+  },
+  {
+    "id": "sample_003",
+    "category": "temporal_reasoning",
+    "sessions": [
+      [
+        {"role": "user", "content": "On Monday I started a new diet plan cutting out sugar."},
+        {"role": "assistant", "content": "That is a healthy choice!"},
+        {"role": "user", "content": "By Wednesday I had already lost 2 pounds."},
+        {"role": "assistant", "content": "Great progress after just 2 days!"}
+      ]
+    ],
+    "question": "How many days after starting the diet did the user lose 2 pounds?",
+    "gold_answer": "2"
+  },
+  {
+    "id": "sample_004",
+    "category": "knowledge_updates",
+    "sessions": [
+      [
+        {"role": "user", "content": "I work at Google as a data scientist."},
+        {"role": "assistant", "content": "Interesting! What kind of projects do you work on at Google?"}
+      ],
+      [
+        {"role": "user", "content": "I recently switched jobs. I now work at OpenAI as a research engineer."},
+        {"role": "assistant", "content": "That is an exciting career move to OpenAI!"}
+      ]
+    ],
+    "question": "Where does the user currently work?",
+    "gold_answer": "OpenAI"
+  },
+  {
+    "id": "sample_005",
+    "category": "abstention",
+    "sessions": [
+      [
+        {"role": "user", "content": "I love hiking and I went to Yosemite last summer."},
+        {"role": "assistant", "content": "Yosemite is beautiful! What trails did you hike?"},
+        {"role": "user", "content": "I did Half Dome and Mirror Lake trail."},
+        {"role": "assistant", "content": "Half Dome is quite a challenging hike!"}
+      ]
+    ],
+    "question": "What is the user's favorite food?",
+    "gold_answer": "I don't know"
+  }
+]

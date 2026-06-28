@@ -1,0 +1,52 @@
+services:
+  postgres:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_DB: hydradb
+      POSTGRES_USER: hydradb
+      POSTGRES_PASSWORD: hydradb
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U hydradb"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
+  qdrant:
+    image: qdrant/qdrant:v1.12.6
+    ports:
+      - "6333:6333"
+      - "6334:6334"
+    volumes:
+      - qdrant_data:/qdrant/storage
+
+  api:
+    build: .
+    environment:
+      APP_ENV: production
+      LOG_LEVEL: ${LOG_LEVEL:-INFO}
+      DATABASE_URL: postgresql+asyncpg://hydradb:hydradb@postgres:5432/hydradb
+      QDRANT_URL: http://qdrant:6333
+      QDRANT_COLLECTION: ${QDRANT_COLLECTION:-hydradb_chunks}
+      VECTOR_BACKEND: qdrant
+      KUZU_PATH: /app/data/graph
+      GRAPH_BACKEND: kuzu
+      EMBEDDING_DIMENSION: ${EMBEDDING_DIMENSION:-256}
+      INGESTION_INLINE: ${INGESTION_INLINE:-false}
+    ports:
+      - "8000:8000"
+    volumes:
+      - graph_data:/app/data
+    depends_on:
+      postgres:
+        condition: service_healthy
+      qdrant:
+        condition: service_started
+
+volumes:
+  postgres_data:
+  qdrant_data:
+  graph_data:
